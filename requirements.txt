@@ -1,0 +1,6 @@
+crewai
+crewai-tools
+openai
+requests
+python-dotenv
+flask
