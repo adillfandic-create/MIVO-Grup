@@ -2,9 +2,6 @@ import os
 import requests
 from dotenv import load_dotenv
 from crewai import Agent, Task, Crew, Process, LLM
-from flask import Flask
-import threading
-import time
 
 load_dotenv()
 
@@ -48,23 +45,8 @@ def kirim_notif(pesan: str):
         headers={"Title": "MIVO Grup - Laporan Harian"}
     )
 
-def kerja_harian():
-    while True:
-        try:
-            print("🏢 MIVO Grup mulai kerja...")
-            hasil = crew.kickoff()
-            kirim_notif(str(hasil)[:3500])
-            print("✅ Laporan terkirim")
-        except Exception as e:
-            print("Error:", e)
-        time.sleep(86400)  # 24 jam
-
-app = Flask(__name__)
-
-@app.route("/")
-def home():
-    return "MIVO Grup hidup 🏢"
-
 if __name__ == "__main__":
-    threading.Thread(target=kerja_harian, daemon=True).start()
-    app.run(host="0.0.0.0", port=int(os.getenv("PORT", 10000)))
+    print("🏢 MIVO Grup mulai kerja...")
+    hasil = crew.kickoff()
+    kirim_notif(str(hasil)[:3500])
+    print("✅ Laporan terkirim ke HP")
