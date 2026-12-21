@@ -8,7 +8,7 @@ load_dotenv()
 NTFY_TOPIC = os.getenv("NTFY_TOPIC")
 
 llm = LLM(
-    model="groq/llama-3.3-70b-versatile",
+    model="groq/openai/gpt-oss-120b",
     api_key=os.getenv("GROQ_API_KEY"),
     base_url="https://api.groq.com/openai/v1",
     temperature=0.3
